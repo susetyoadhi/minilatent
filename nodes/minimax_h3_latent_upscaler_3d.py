@@ -591,10 +591,10 @@ class MinimaxH3LatentUpscaler3D(io.ComfyNode):
         out = out.to(device="cpu", dtype=orig_dtype)
 
         # 推理结束后将模型踢回 CPU，释放显存给后续节点 (如 KSampler)
-        if dev.type == "cuda":
-            model.to("cpu")
-            torch.cuda.empty_cache()
-            print(f"[MinimaxH3-3D] ✅ Model offloaded to CPU. VRAM released for next node.")
+        # if dev.type == "cuda":
+        #     model.to("cpu")
+        #     torch.cuda.empty_cache()
+        #     print(f"[MinimaxH3-3D] ✅ Model offloaded to CPU. VRAM released for next node.")
 
         return io.NodeOutput({"samples": out})
 
